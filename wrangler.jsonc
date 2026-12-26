@@ -1,0 +1,41 @@
+{
+  "name": "github-release-bot",
+  "main": "build/worker/shim.mjs",
+  "compatibility_date": "2026-12-25",
+  // Set "workers_dev": false once migrated to a custom domain protected by WAF/Access.
+  "preview_urls": false,
+  "build": {
+    "command": "worker-build --release"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "github-release-bot-db",
+      "database_id": "2c255148-1a8a-4d49-996e-c6fbfb61b7f5",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  "vars": {
+    "LIMIT": "5",
+    "GQL_BATCH_SIZE": "50",
+    "MAX_GQL_BATCHES_PER_RUN": "1",
+    "MAX_NOTIFICATIONS_PER_RUN": "35",
+    "MIN_POLL_INTERVAL_SECS": "900",
+    "MAX_SUBS_PER_CHAT": "50",
+    "MAX_TOTAL_REPOS": "10000"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
